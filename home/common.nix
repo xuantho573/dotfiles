@@ -24,6 +24,10 @@
       { path = "~/delta.catppuccin.gitconfig"; }
       {
         contents = {
+          user = {
+            name = "Tho Nguyen Xuan";
+            email = "xuantho573@gmail.com";
+          };
           core = {
             pager = "delta";
           };
@@ -36,9 +40,28 @@
           pull = {
             rebase = true;
           };
+          url."git@github.com:".insteadOf = "https://github.com/";
+        };
+      }
+      {
+        condition = "gitdir:~/projects/holistics/";
+        contents = {
+          user = {
+            email = "tho.nx@holistics.io";
+          };
         };
       }
     ];
+  };
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."*".IdentityAgent =
+      if pkgs.stdenv.isDarwin then
+        ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"''
+      else
+        "~/.1password/agent.sock";
   };
 
   home.packages = with pkgs; [
