@@ -7,6 +7,7 @@
 
 lib.mkIf pkgs.stdenv.isLinux {
   home.packages = with pkgs; [
+    _1password-gui
     alsa-utils
     networkmanagerapplet
     pavucontrol
