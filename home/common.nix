@@ -7,6 +7,7 @@
 {
   imports = [
     ../apps/bat
+    ../apps/browsers
     ../apps/btop
     ../apps/delta
     ../apps/eza
@@ -126,9 +127,6 @@
     rustup
 
     yaml-language-server
-
-    firefox
-    google-chrome
   ];
 
   xdg.configFile = {
