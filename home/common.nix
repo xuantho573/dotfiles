@@ -101,7 +101,7 @@
     volta
     direnv
     nixd
-    nixfmt-rfc-style
+    nixfmt
 
     clang-tools
     typescript
