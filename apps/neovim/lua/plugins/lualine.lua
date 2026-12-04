@@ -34,7 +34,7 @@ return {
     inactive_sections = {
       lualine_a = {},
       lualine_b = {},
-      lualine_c = { "filename" },
+      lualine_c = { { "filename", path = 1, section_separators = { left = "_", right = "." } } },
       lualine_x = { "location" },
       lualine_y = {},
       lualine_z = {},
