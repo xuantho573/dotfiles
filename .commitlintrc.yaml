@@ -55,12 +55,23 @@ rules:
         - neovim/oil
         - neovim/rainbow-delimiters
         - neovim/render-markdown
-        - neovim/snacks
         - neovim/todo-comments
         - neovim/ts-comments
         - neovim/vim-tmux-navigator
         - neovim/vimade
         - neovim/which-key
+        # Snacks.nvim plugins
+        - neovim/snacks
+        - neovim/snacks/bufdelete
+        - neovim/snacks/dashboard
+        - neovim/snacks/image
+        - neovim/snacks/indent
+        - neovim/snacks/lazygit
+        - neovim/snacks/notifier
+        - neovim/snacks/picker
+        - neovim/snacks/scroll
+        - neovim/snacks/statuscolumn
+        - neovim/snacks/toggle
 
         - bat
         - btop

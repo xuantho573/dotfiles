@@ -93,6 +93,7 @@
     vscode
     gh
 
+    imagemagick
     tree-sitter
 
     just
