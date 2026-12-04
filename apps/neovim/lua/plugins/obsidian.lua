@@ -178,7 +178,7 @@ return {
       template = "daily",
     },
     link = {
-      style = "markdown",
+      style = "wiki",
     },
     picker = {
       name = "snacks.pick",
