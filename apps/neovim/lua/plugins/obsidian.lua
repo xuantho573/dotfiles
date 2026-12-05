@@ -132,6 +132,7 @@ end
 return {
   "obsidian-nvim/obsidian.nvim",
   version = "3.16.1",
+  dependencies = "which-key.nvim",
   -- lazy-load on `:Obsidian` so `nvim +'Obsidian today'` works (tmux popup)
   cmd = "Obsidian",
   keys = {
@@ -150,14 +151,26 @@ return {
     legacy_commands = false,
     callbacks = {
       post_setup = function()
-        vim.keymap.set("n", "<leader>ot", "<cmd>Obsidian today<cr>", { desc = "Open Today's Note" })
-        vim.keymap.set("n", "<leader>oy", "<cmd>Obsidian yesterday<cr>", { desc = "Open Yesterday's Note" })
-        vim.keymap.set(
-          "n",
-          "<leader>ont",
-          "<cmd>Obsidian new_from_template<cr>",
-          { desc = "Create New Note from Template" }
-        )
+        local wk = require("which-key")
+        local hl = "CatppuccinFgMauve"
+
+        wk.add({
+          { "<leader>o", group = "Obsidian", icon = { icon = " ", hl = hl } },
+
+          { "<leader>oo", group = "Open Note", icon = { icon = "󱞂 ", hl = hl } },
+          { "<leader>ood", "<cmd>Obsidian today<cr>", desc = "Today's Note" },
+          { "<leader>oot", "<cmd>Obsidian tomorrow<cr>", desc = "Tomorrow's Note" },
+          { "<leader>ooy", "<cmd>Obsidian yesterday<cr>", desc = "Yesterday's Note" },
+
+          { "<leader>on", group = "New Note", icon = { icon = "󱞂 ", hl = hl } },
+          { "<leader>ont", "<cmd>Obsidian new_from_template<cr>", desc = "From Template" },
+
+          { "<leader>os", group = "Search", icon = { icon = " ", hl = hl } },
+          { "<leader>ost", "<cmd>Obsidian tags<cr>", desc = "Tags", icon = { icon = "󰓼 ", hl = hl } },
+          { "<leader>osc", "<cmd>Obsidian toc<cr>", desc = "Table Of Contents", icon = { icon = " ", hl = hl } },
+
+          -- { "<leader>of", "<cmd>Obsidian follow_link<cr>", desc = "Follow Link", icon = { icon = "󰌹 ", hl = hl } },
+        })
       end,
     },
     workspaces = {
