@@ -166,6 +166,9 @@ return {
         path = VAULT_ROOT,
       },
     },
+    checkbox = {
+      order = { " ", "x", "" },
+    },
     completion = {
       nvim_cmp = false,
       blink = true,
