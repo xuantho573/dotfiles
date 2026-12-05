@@ -1,23 +1,27 @@
+local is_darwin = vim.uv.os_uname().sysname == "Darwin"
+
 return {
   settings = {
     nixd = {
       nixpkgs = { expr = "import <nixpkgs> { }" },
       formatting = { command = { "nixfmt" } },
-      options = {
-        home_manager = {
-          -- expr = '(builtins.getFlake ("git+file://" + toString ./.)).homeConfigurations.'
-          --   .. os.getenv("USER")
-          --   .. ".options",
-          expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).darwinConfigurations.M4.options.home-manager.users.type.getSubOptions []',
+      options = is_darwin
+          and {
+            home_manager = {
+              expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).darwinConfigurations.M4.options.home-manager.users.type.getSubOptions []',
+            },
+            darwin = {
+              expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).darwinConfigurations.M4.options',
+            },
+          }
+        or {
+          home_manager = {
+            expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).homeConfigurations."xuantho573@optiplex-arch".options',
+          },
+          system_manager = {
+            expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).systemConfigs.optiplex-arch.options',
+          },
         },
-        darwin = {
-          -- expr = "(builtins.getFlake (builtins.toString ./.)).darwinConfigurations.simple.options.home-manager.users.type.getSubOptions []",
-          expr = '(builtins.getFlake (builtins.getEnv "NH_FLAKE")).darwinConfigurations.M4.options',
-          -- expr = '(builtins.getFlake ("git+file:///Users/xuantho573/projects/personal/dotfiles")).darwinConfigurations'
-          --   .. ".simple"
-          --   .. ".options",
-        },
-      },
     },
   },
 }
