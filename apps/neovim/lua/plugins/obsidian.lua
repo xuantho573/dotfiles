@@ -180,6 +180,9 @@ return {
       workdays_only = false,
       template = "daily",
     },
+    frontmatter = {
+      enabled = false,
+    },
     link = {
       style = "wiki",
     },
