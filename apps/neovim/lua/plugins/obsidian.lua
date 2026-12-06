@@ -104,6 +104,22 @@ local function toggle_note_float(win, note, float_title)
   return float_win
 end
 
+vim.api.nvim_create_autocmd("FileType", {
+  group = vault_group,
+  pattern = "markdown",
+  callback = function(ev)
+    local path = vim.fs.normalize(vim.api.nvim_buf_get_name(ev.buf))
+    local vault_root = vim.fs.normalize(VAULT_ROOT)
+    if not vim.startswith(path, vault_root .. "/") then
+      return
+    end
+    -- Only extract YAML (frontmatter), don't spawn LSPs for every code block
+    vim.api.nvim_buf_call(ev.buf, function()
+      require("otter").activate({ "yaml" })
+    end)
+  end,
+})
+
 ---@type snacks.win?
 local today_win
 ---@type snacks.win?
@@ -145,6 +161,23 @@ return {
     "BufReadPre " .. VAULT_ROOT .. "/*",
     "BufNewFile " .. VAULT_ROOT .. "/*",
   },
+  init = function()
+    local vault_root = vim.fs.normalize(VAULT_ROOT)
+    local schema_uri = vim.uri_from_fname(vault_root .. "/schemas/frontmatter.schema.json")
+
+    vim.lsp.config("yamlls", {
+      settings = {
+        yaml = {
+          schemas = {
+            [schema_uri] = {
+              "**" .. vault_root .. "/**/*.md.otter.yml",
+              "**" .. vault_root .. "/**/*.otter.yml",
+            },
+          },
+        },
+      },
+    })
+  end,
   ---@module 'obsidian'
   ---@type obsidian.config
   opts = {

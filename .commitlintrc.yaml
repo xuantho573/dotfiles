@@ -53,6 +53,7 @@ rules:
         - neovim/nvim-web-devicons
         - neovim/obsidian
         - neovim/oil
+        - neovim/otter
         - neovim/rainbow-delimiters
         - neovim/render-markdown
         - neovim/todo-comments
